@@ -6,5 +6,6 @@
 	<classpathentry kind="src" output="bin/testclasses" path="src/test/resources"/>
 	<classpathentry kind="con" path="org.eclipse.jdt.launching.JRE_CONTAINER"/>
 	<classpathentry kind="src" path="/ScriptFormatter"/>
+	<classpathentry kind="con" path="org.eclipse.jdt.USER_LIBRARY/FLAS"/>
 	<classpathentry kind="output" path="bin/classes"/>
 </classpath>
