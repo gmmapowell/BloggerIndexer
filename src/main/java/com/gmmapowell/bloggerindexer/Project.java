@@ -1,0 +1,21 @@
+package com.gmmapowell.bloggerindexer;
+
+import java.util.Map;
+import java.util.TreeMap;
+
+import org.zinutils.exceptions.CantHappenException;
+
+public class Project {
+	public final String name;
+	private Map<String, PostInfo> posts = new TreeMap<>();
+	
+	public Project(String name) {
+		this.name = name;
+	}
+	
+	public void addPost(PostInfo post) {
+		if (posts.containsKey(post.id)) {
+			throw new CantHappenException("duplicate post " + post.id);
+		}
+	}
+}
