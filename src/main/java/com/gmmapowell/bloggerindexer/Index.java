@@ -56,7 +56,7 @@ public class Index implements NumberedLineListener{
 			}
 			post = new PostInfo(unknownProj, null, id);
 			newPosts.add(post);
-			currProj.addPost(post);
+			unknownProj.addPost(post);
 		}
 		post.setField("pubdate", null, "    pubdate " + pubdate, pubdate);
 		post.setField("title", null, "    title '" + title + "'", title);

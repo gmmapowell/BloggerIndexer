@@ -1,13 +1,13 @@
 package com.gmmapowell.bloggerindexer;
 
+import java.util.LinkedHashMap;
 import java.util.Map;
-import java.util.TreeMap;
 
 import org.zinutils.exceptions.CantHappenException;
 
 public class Project {
 	public final String name;
-	private Map<String, PostInfo> posts = new TreeMap<>();
+	private Map<String, PostInfo> posts = new LinkedHashMap<>();
 	
 	public Project(String name) {
 		this.name = name;
