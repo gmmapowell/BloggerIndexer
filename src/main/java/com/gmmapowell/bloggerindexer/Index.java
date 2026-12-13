@@ -1,7 +1,6 @@
 package com.gmmapowell.bloggerindexer;
 
 import java.io.IOException;
-import java.io.PrintWriter;
 import java.io.Writer;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
@@ -57,6 +56,7 @@ public class Index implements NumberedLineListener{
 			}
 			post = new PostInfo(unknownProj, null, id);
 			newPosts.add(post);
+			currProj.addPost(post);
 		}
 		post.setField("pubdate", null, "    pubdate " + pubdate, pubdate);
 		post.setField("title", null, "    title '" + title + "'", title);
@@ -181,5 +181,9 @@ public class Index implements NumberedLineListener{
 		}
 //		iw.flush();
 		iw.close();
+	}
+
+	public Iterable<Project> projects() {
+		return projects.values();
 	}
 }

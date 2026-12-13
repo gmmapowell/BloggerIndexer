@@ -17,5 +17,10 @@ public class Project {
 		if (posts.containsKey(post.id)) {
 			throw new CantHappenException("duplicate post " + post.id);
 		}
+		posts.put(post.id, post);
+	}
+
+	public Iterable<PostInfo> posts() {
+		return posts.values();
 	}
 }

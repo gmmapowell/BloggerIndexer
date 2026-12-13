@@ -2,8 +2,11 @@ package com.gmmapowell.bloggerindexer;
 
 import java.io.IOException;
 import java.io.Writer;
+import java.util.ArrayList;
 import java.util.LinkedHashMap;
+import java.util.List;
 import java.util.Map;
+import java.util.Map.Entry;
 
 import org.zinutils.exceptions.CantHappenException;
 
@@ -72,6 +75,14 @@ public class PostInfo {
 	
 	public String projectName() {
 		return this.proj.name;
+	}
+
+	public Iterable<FieldInfo> fields() {
+		List<FieldInfo> fs = new ArrayList<>();
+		for (Entry<String, ValueNumberedLine> e : fields.entrySet()) {
+			fs.add(new FieldInfo(e.getKey(), e.getValue().value));
+		}
+		return fs;
 	}
 
 }

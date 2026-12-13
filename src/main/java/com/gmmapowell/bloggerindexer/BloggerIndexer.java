@@ -41,6 +41,8 @@ import com.google.api.services.blogger.BloggerScopes;
 import com.google.api.services.blogger.model.Blog;
 import com.google.api.services.blogger.model.Post;
 import com.google.api.services.blogger.model.PostList;
+import com.google.gson.JsonArray;
+import com.google.gson.JsonObject;
 
 public class BloggerIndexer implements NumberedLineListener {
 	private VarMap vars = new VarMap();
@@ -87,6 +89,7 @@ public class BloggerIndexer implements NumberedLineListener {
 		index = new Index(indexPlace);
 		connect();
 		readPosts();
+		genJson();
 	}
 
 	private void readConfig(Universe universe, Place place) {
@@ -120,7 +123,8 @@ public class BloggerIndexer implements NumberedLineListener {
 		String name = cmd.name();
 		switch (name) {
 		case "blogurl":
-		case "credentials": {
+		case "credentials":
+		case "json": {
 			vars.put(1, name, cmd.line().readArg());
 			break;
 		}
@@ -224,4 +228,29 @@ public class BloggerIndexer implements NumberedLineListener {
 		index.done();
 	}
 	
+	public void genJson() throws ScriptFormatterHelpException, IOException {
+		String jsonFile = vars.remove("json");
+		if (jsonFile == null) {
+			throw new ScriptFormatterHelpException("there is no argument json");
+		}
+		Place jsonPlace = root.ensurePlacePath(jsonFile);
+		Writer jsonw = jsonPlace.writer();
+		JsonArray projects = new JsonArray();
+		for (Project p : index.projects()) {
+			JsonObject o = new JsonObject();
+			o.addProperty("name", p.name);
+			JsonArray posts = new JsonArray();
+			for (PostInfo pi : p.posts()) {
+				JsonObject po = new JsonObject();
+				for (FieldInfo fi : pi.fields()) {
+					po.addProperty(fi.field, fi.value);
+				}
+				posts.add(po);
+			}
+			o.add("posts", posts);
+			projects.add(o);
+		}
+		jsonw.write(projects.toString());
+		jsonw.close();
+	}
 }
